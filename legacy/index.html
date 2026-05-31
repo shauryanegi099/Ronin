@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MISSION CONTROL — Summer Ascent</title>
+<meta name="description" content="Multi-mission summer tracker — DSA, Backend, DBMS, Math III, LazyBull capstone &amp; more. Live stats, schedule, streaks." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<main class="shell">
+
+  <!-- ================= HEADER / COMMAND DECK ================= -->
+  <header class="deck">
+    <div class="deck__brand">
+      <div class="logo">
+        <span class="logo__bolt">⚡</span>
+        <div>
+          <h1 class="logo__title" data-glitch="MISSION CONTROL">MISSION CONTROL</h1>
+          <p class="logo__sub">SUMMER ASCENT&nbsp;//&nbsp;JUN 1 → AUG 4, 2026</p>
+        </div>
+      </div>
+      <p class="deck__tagline">Six missions, one summer. Walk into Sem 3 already ahead. Check things off — watch the machine respond.</p>
+      <div class="deck__quote" id="motivation">“The point isn't the count. The point is leaving no topic untouched.”</div>
+    </div>
+
+    <div class="deck__ring">
+      <div class="ringwrap">
+        <svg viewBox="0 0 220 220" class="ring">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee"/><stop offset="50%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#fb7185"/>
+            </linearGradient>
+            <filter id="ringGlow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <circle class="ring__track" cx="110" cy="110" r="96" />
+          <circle class="ring__fill" id="ringFill" cx="110" cy="110" r="96" filter="url(#ringGlow)" />
+        </svg>
+        <div class="ring__center">
+          <div class="ring__pct" id="ringPct">0%</div>
+          <div class="ring__count"><span id="ringDone">0</span><span class="muted"> / <span id="ringTotal">0</span></span></div>
+          <div class="ring__label">ALL MISSIONS</div>
+        </div>
+      </div>
+      <div class="rankbox">
+        <div class="rankbox__row"><span class="rankbox__label">RANK</span><span class="rankbox__name" id="rankName">—</span></div>
+        <div class="xpbar"><div class="xpbar__fill" id="xpFill"></div><span class="xpbar__text" id="xpText"></span></div>
+        <div class="rankbox__next" id="rankNext"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= AGENDA: TODAY + PACE ================= -->
+  <section class="agenda">
+    <div class="statcard agenda__today">
+      <div class="statcard__head">TODAY'S PLAN <span class="agenda__date" id="todayDate"></span></div>
+      <div class="agenda__plan" id="todayPlan"></div>
+    </div>
+    <div class="statcard agenda__pace" id="paceCard">
+      <div class="statcard__head">PACE → DEADLINE <input id="targetInput" type="date" title="Set your deadline" /></div>
+      <div class="pace__status" id="paceStatus">—</div>
+      <div class="pace__detail" id="paceDetail">log progress to forecast</div>
+      <div class="pace__valve" id="releaseValve" hidden></div>
+    </div>
+  </section>
+
+  <!-- ================= MISSION OVERVIEW ================= -->
+  <section class="missiongrid" id="missionGrid" aria-label="Missions"></section>
+
+  <!-- ================= GLOBAL STATS ================= -->
+  <section class="stats" aria-label="Statistics">
+    <div class="statcard statcard--wide">
+      <div class="statcard__head">DIFFICULTY SPLIT <span class="muted">· problems</span></div>
+      <div class="diffrows" id="diffRows"></div>
+    </div>
+    <div class="statcard">
+      <div class="statcard__head">STREAK</div>
+      <div class="bignum" id="streakNum">0</div>
+      <div class="statcard__foot"><span class="flame">🔥</span> days in a row</div>
+    </div>
+    <div class="statcard">
+      <div class="statcard__head">DONE TODAY</div>
+      <div class="bignum" id="todayNum">0</div>
+      <div class="statcard__foot">target&nbsp;<span id="todayTarget">5</span> · <span id="todayPct">0%</span></div>
+    </div>
+    <div class="statcard">
+      <div class="statcard__head">THIS WEEK</div>
+      <div class="bignum" id="weekNum">0</div>
+      <div class="statcard__foot">last 7 days</div>
+    </div>
+    <div class="statcard statcard--wide">
+      <div class="statcard__head">MISSION PROGRESS</div>
+      <div class="phasebars" id="phaseBars"></div>
+    </div>
+    <div class="statcard statcard--full">
+      <div class="statcard__head">ACTIVITY — last 18 weeks <span class="heatkey" id="heatKey"></span></div>
+      <div class="heatmap" id="heatmap"></div>
+    </div>
+    <div class="statcard statcard--full">
+      <div class="statcard__head">ACHIEVEMENTS <span class="muted" id="achCount"></span></div>
+      <div class="badges" id="badges"></div>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVE MISSION BAND ================= -->
+  <section class="band" id="missionBand">
+    <div class="band__info">
+      <span class="band__icon" id="bandIcon">⚡</span>
+      <div>
+        <h2 class="band__name" id="bandName">Algorithms</h2>
+        <p class="band__tag" id="bandTagline"></p>
+      </div>
+    </div>
+    <div class="band__tabs" id="trackTabs" role="tablist"></div>
+  </section>
+
+  <!-- ================= CONTROLS ================= -->
+  <section class="controls">
+    <div class="controls__search">
+      <span class="controls__searchicon">⌕</span>
+      <input id="search" type="search" placeholder="search this track…  number, title, source, pattern" autocomplete="off" />
+    </div>
+    <div class="chiprow" id="diffFilter" role="group" aria-label="Difficulty filter">
+      <button class="chip is-active" data-diff="all">ALL</button>
+      <button class="chip chip--e" data-diff="E">EASY</button>
+      <button class="chip chip--m" data-diff="M">MED</button>
+      <button class="chip chip--h" data-diff="H">HARD</button>
+    </div>
+    <div class="chiprow" id="statusFilter" role="group" aria-label="Status filter">
+      <button class="chip is-active" data-status="all">EVERY</button>
+      <button class="chip" data-status="todo">TO-DO</button>
+      <button class="chip chip--doing" data-status="doing">DOING</button>
+      <button class="chip" data-status="done">DONE</button>
+      <button class="chip chip--star" data-status="revise">R REVISE</button>
+      <button class="chip chip--fav" data-status="favorite">★ FAV</button>
+    </div>
+    <div class="controls__right">
+      <button class="btn btn--accent" id="thisWeekBtn" title="Show this week's plan across all missions">◷ THIS WEEK</button>
+      <button class="btn" id="expandAll" title="Expand all">⤢</button>
+      <button class="btn" id="collapseAll" title="Collapse all">⤡</button>
+      <button class="btn" id="exportBtn" title="Download progress">⬇</button>
+      <button class="btn" id="importBtn" title="Restore progress">⬆</button>
+      <button class="btn btn--danger" id="resetBtn" title="Wipe all progress">⌫</button>
+      <input type="file" id="importFile" accept="application/json" hidden />
+    </div>
+  </section>
+
+  <div class="resultcount" id="resultCount"></div>
+
+  <!-- ================= THIS WEEK PANEL ================= -->
+  <section class="thisweek" id="thisWeekPanel" hidden></section>
+
+  <!-- ================= ROADMAP (active track) ================= -->
+  <section id="roadmap" class="roadmap"></section>
+
+  <footer class="foot">
+    <p>Progress lives in this browser (<code>localStorage</code>) — use <strong>⬇ Export</strong> to back it up. Your old DSA progress migrated automatically.</p>
+    <p class="foot__rule">Release valve, in order: drop Karpathy → drop DBMS depth → trim DSA count. <em>Never cut Math-III or exam-critical topics.</em></p>
+  </footer>
+</main>
+
+<!-- ================= RANK-UP MODAL ================= -->
+<div class="modal" id="rankModal" aria-hidden="true">
+  <div class="modal__card">
+    <div class="modal__burst">⚡</div>
+    <div class="modal__kicker">RANK UP</div>
+    <div class="modal__rank" id="modalRank">—</div>
+    <p class="modal__msg" id="modalMsg"></p>
+    <button class="btn btn--big" id="modalClose">KEEP CLIMBING →</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="missions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
