@@ -35,6 +35,7 @@ interface Store {
   clearRankUp: () => void;
   toggleDone: (id: string) => Status;
   cycleStatus: (id: string) => Status;
+  setStatus: (id: string, status: Status) => void;
   toggleRevise: (id: string) => void;
   toggleFav: (id: string) => void;
   setUrl: (id: string, url: string) => void;
@@ -143,6 +144,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return order;
   }, [mutate]);
 
+  const setStatus = useCallback((id: string, status: Status) => {
+    mutate(id, (r) => { if (status === "done") { r.status = "done"; r.doneDate = today(); } else { r.status = status; delete r.doneDate; } });
+  }, [mutate]);
+
   const toggleRevise = useCallback((id: string) => mutate(id, (r) => { r.revise = !r.revise; }), [mutate]);
   const toggleFav = useCallback((id: string) => mutate(id, (r) => { r.favorite = !r.favorite; }), [mutate]);
   const setUrl = useCallback((id: string, url: string) => mutate(id, (r) => { if (url) r.url = url; else delete r.url; }), [mutate]);
@@ -227,7 +232,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     activeMissionId, activeTrackId, filters, thisWeekOpen, rankUp, justUnlocked,
     ip, isGroupOpen, isSectionCollapsed,
     setMission, setTrack, setFilter, setThisWeek, clearRankUp,
-    toggleDone, cycleStatus, toggleRevise, toggleFav, setUrl, setStart, toggleSubtask,
+    toggleDone, cycleStatus, setStatus, toggleRevise, toggleFav, setUrl, setStart, toggleSubtask,
     setOpenGroup, setCollapsedSection, expandAll, collapseAll,
     setTarget, exportData, importData, reset,
   };

@@ -8,7 +8,7 @@ import { Card, CardHead } from "./ui/Card";
 function Line({ tag, color, text, budget }: { tag: string; color: string; text: React.ReactNode; budget?: string }) {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="font-mono text-[10px] font-bold tracking-[1px] px-2 py-[3px] rounded-[7px] border min-w-[62px] text-center whitespace-nowrap" style={{ color, borderColor: color, background: "rgba(32,28,22,.05)" }}>{tag}</span>
+      <span className="font-mono text-[10px] font-bold tracking-[1px] px-2 py-[3px] rounded-[7px] border min-w-[62px] text-center whitespace-nowrap" style={{ color, borderColor: color, background: "rgba(236,227,207,.05)" }}>{tag}</span>
       <span className="text-[13.5px] text-txt flex-1">{text}</span>
       {budget && <span className="font-mono text-[10.5px] text-txt-mute">{budget}</span>}
     </div>
@@ -34,10 +34,10 @@ export default function Agenda() {
   } else {
     todayBody = (
       <div className="flex flex-col gap-2">
-        {day.dsa && <Line tag="DSA" color="#2f4a6b" text={<><span>{day.dsa.topic}</span> <b className="text-shu">×{day.dsa.count}</b></>} budget={b.dsa} />}
-        {day.math && <Line tag="MATH" color="#9c7a36" text={day.math} budget={b.math} />}
+        {day.dsa && <Line tag="DSA" color="#6f93bd" text={<><span>{day.dsa.topic}</span> <b className="text-shu">×{day.dsa.count}</b></>} budget={b.dsa} />}
+        {day.math && <Line tag="MATH" color="#c6a452" text={day.math} budget={b.math} />}
         {day.build && <Line tag="BUILD" color="#b1402f" text={day.build} budget={b.build} />}
-        {day.dbms && <Line tag="DBMS" color="#5f7a5a" text={day.dbms} budget={b.dbms} />}
+        {day.dbms && <Line tag="DBMS" color="#7fa178" text={day.dbms} budget={b.dbms} />}
         {day.stretch && <Line tag="STRETCH" color="#5b6b7a" text={day.stretch} />}
         {day.note && <div className="text-[12px] text-txt-mute italic mt-0.5">{day.note}</div>}
       </div>
@@ -47,16 +47,16 @@ export default function Agenda() {
   // pace
   const remaining = stats.total - stats.done;
   const daysLeft = Math.max(0, dayDiff(meta.targetDate, tdy));
-  let statusLabel = "—", statusColor = "#8c8472", detail = "", valve = false;
-  if (remaining <= 0) { statusLabel = "DONE ✓"; statusColor = "#5e7d5a"; detail = "every mission conquered"; }
+  let statusLabel = "—", statusColor = "#948c77", detail = "", valve = false;
+  if (remaining <= 0) { statusLabel = "DONE ✓"; statusColor = "#85a87c"; detail = "every mission conquered"; }
   else {
     const reqPerDay = daysLeft > 0 ? remaining / daysLeft : remaining;
     const reqTxt = `need ~${Math.round(reqPerDay * 10) / 10}/day · ${remaining} left · ${daysLeft}d to ${prettyDate(meta.targetDate)}`;
-    if (stats.pace <= 0) { statusLabel = "SET THE PACE"; statusColor = "#9c7a36"; detail = reqTxt; }
+    if (stats.pace <= 0) { statusLabel = "SET THE PACE"; statusColor = "#c6a452"; detail = reqTxt; }
     else {
       const ratio = reqPerDay > 0 ? stats.pace / reqPerDay : 2;
-      if (ratio >= 1) { statusLabel = "AHEAD / ON TRACK"; statusColor = "#5e7d5a"; }
-      else if (ratio >= 0.75) { statusLabel = "SLIGHTLY BEHIND"; statusColor = "#9c7a36"; valve = true; }
+      if (ratio >= 1) { statusLabel = "AHEAD / ON TRACK"; statusColor = "#85a87c"; }
+      else if (ratio >= 0.75) { statusLabel = "SLIGHTLY BEHIND"; statusColor = "#c6a452"; valve = true; }
       else { statusLabel = "BEHIND"; statusColor = "#b1402f"; valve = true; }
       detail = `pace ${Math.round(stats.pace * 10) / 10}/day · ${reqTxt}`;
     }
@@ -69,7 +69,7 @@ export default function Agenda() {
         {todayBody}
       </Card>
       <Card style={{ borderColor: statusColor + "66" }} className="flex flex-col">
-        <CardHead>PACE → DEADLINE <input type="date" value={meta.targetDate} onChange={(e) => setTarget(e.target.value)} className="ml-auto bg-[rgba(32,28,22,.06)] border border-stroke text-txt-dim font-mono text-[10.5px] rounded-[7px] px-1.5 py-0.5 [color-scheme:dark]" /></CardHead>
+        <CardHead>PACE → DEADLINE <input type="date" value={meta.targetDate} onChange={(e) => setTarget(e.target.value)} className="ml-auto bg-[rgba(236,227,207,.06)] border border-stroke text-txt-dim font-mono text-[10.5px] rounded-[7px] px-1.5 py-0.5 [color-scheme:dark]" /></CardHead>
         <div className="font-display font-bold text-2xl tracking-wide mt-0.5" style={{ color: statusColor }}>{statusLabel}</div>
         <div className="font-mono text-[12px] text-txt-dim mt-1.5">{detail}</div>
         {valve && (

@@ -27,6 +27,7 @@ export interface Item {
   premium?: boolean;
   targetWeek?: number | null;
   startSeconds?: number;
+  durationMin?: number; // realistic watch/work minutes (overrides the type/default estimate)
   subtasks?: Subtask[];
 }
 export interface Section {

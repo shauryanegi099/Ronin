@@ -5,8 +5,8 @@ import type { Mission, Track, Section, FlatItem, PhaseGroup } from "./types";
 export interface AlgoGroup extends PhaseGroup { sections: Section[]; }
 
 // 墨 sumi-e accent palette — overrides the legacy neon hexes at the source
-const MISSION_ACCENTS: Record<string, string> = { algo: "#2f4a6b", backend: "#6e5a78", dbms: "#5f7a5a", math: "#9c7a36", lazybull: "#b1402f", beyond: "#5b6b7a" };
-const PHASE_ACCENTS: Record<string, string> = { P1: "#3a352c", P2: "#6e5a78", P3: "#5f7a5a", P4: "#9c7a36", P5: "#b1402f", P6: "#2f4a6b" };
+const MISSION_ACCENTS: Record<string, string> = { algo: "#6f93bd", backend: "#a387b3", dbms: "#7fa178", math: "#c6a452", lazybull: "#d0654c", beyond: "#8aa0b3" };
+const PHASE_ACCENTS: Record<string, string> = { P1: "#a59873", P2: "#a387b3", P3: "#7fa178", P4: "#c6a452", P5: "#d0654c", P6: "#6f93bd" };
 const MISSION_ICONS: Record<string, string> = { algo: "剣", backend: "機", dbms: "蔵", math: "数", lazybull: "牛", beyond: "究" };
 
 function build() {
@@ -34,9 +34,9 @@ function build() {
     }
     algoGroups.push(groupRec);
   }
-  const learn: Track = { id: "algo-learn", kind: "learn", name: "Learn", sections: MISSION_DATA.algoLearn.sections };
   const practice: Track = { id: "algo-practice", kind: "practice", name: "Practice", sections: practiceSections };
-  missions.push({ id: "algo", name: "Algorithms", tagline: "The 255-problem climb", icon: MISSION_ICONS.algo, accent: MISSION_ACCENTS.algo, weekRange: "Wk 1–10", tracks: [learn, practice] });
+  // Algorithms is pure practice — the 255-problem climb (concept primers removed)
+  missions.push({ id: "algo", name: "Algorithms", tagline: "The 255-problem climb", icon: MISSION_ICONS.algo, accent: MISSION_ACCENTS.algo, weekRange: "Wk 1–10", tracks: [practice] });
 
   for (const m of MISSION_DATA.missions) missions.push({ ...m, accent: MISSION_ACCENTS[m.id] || m.accent, icon: MISSION_ICONS[m.id] || m.icon });
 

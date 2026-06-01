@@ -7,7 +7,7 @@ import Toast from "./ui/Toast";
 import RankModal from "./ui/RankModal";
 import MusashiIntro from "./MusashiIntro";
 import Deck from "./Deck";
-import Agenda from "./Agenda";
+import Plan from "./Plan";
 import MissionGrid from "./MissionGrid";
 import StatsDashboard from "./StatsDashboard";
 import MissionBand from "./MissionBand";
@@ -35,9 +35,9 @@ function Inner() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const seen = sessionStorage.getItem("mc-intro");
+    // always open on the parallax intro (every load / reload) — only skip for reduced-motion
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!seen && !reduce) setIntro(true);
+    if (!reduce) setIntro(true);
   }, []);
 
   if (!hydrated) return <Boot />;
@@ -50,7 +50,7 @@ function Inner() {
       <ConfettiCanvas />
       <main className="relative z-[2] max-w-[1280px] mx-auto px-[22px] pt-[34px] pb-[90px]">
         <Deck />
-        <Agenda />
+        <Plan />
         <MissionGrid />
         <StatsDashboard />
         <MissionBand />
@@ -66,7 +66,7 @@ function Inner() {
       </main>
       <Toast />
       <RankModal />
-      {intro && <MusashiIntro onDone={() => { sessionStorage.setItem("mc-intro", "1"); setIntro(false); }} />}
+      {intro && <MusashiIntro onDone={() => setIntro(false)} />}
     </>
   );
 }

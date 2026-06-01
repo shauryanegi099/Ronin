@@ -35,7 +35,7 @@ export default function Deck() {
   }, []);
 
   return (
-    <header className="grid md:grid-cols-[1.5fr_1fr] gap-8 items-center p-8 md:p-10 rounded-[20px] border border-stroke bg-[rgba(244,238,226,.55)] backdrop-blur-sm shadow-panel relative overflow-hidden">
+    <header className="grid md:grid-cols-[1.5fr_1fr] gap-8 items-center p-8 md:p-10 rounded-[20px] border border-stroke bg-[rgba(43,37,28,.55)] backdrop-blur-sm shadow-panel relative overflow-hidden">
       {/* faint kanji watermark — 道 "the way" */}
       <span className="kanji pointer-events-none select-none absolute -right-6 -top-10 text-[240px] leading-none text-sumi/[.05]" aria-hidden>道</span>
 
@@ -66,7 +66,7 @@ export default function Deck() {
               <filter id="brush"><feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="7" /></filter>
             </defs>
             {/* faint ideal ring (paper guide) */}
-            <circle cx="120" cy="120" r={R} fill="none" stroke="rgba(32,28,22,.10)" strokeWidth="9" />
+            <circle cx="120" cy="120" r={R} fill="none" stroke="rgba(236,227,207,.10)" strokeWidth="9" />
             {/* the ensō — brush stroke that completes with progress */}
             <circle cx="120" cy="120" r={R} fill="none" stroke="#b1402f" strokeWidth="13" strokeLinecap="round" filter="url(#brush)"
               strokeDasharray={C} strokeDashoffset={C * (1 - frac * 0.965)} style={{ transition: "stroke-dashoffset 1.1s cubic-bezier(.16,1,.3,1)" }} />
@@ -83,7 +83,7 @@ export default function Deck() {
             <span className="font-body text-[11px] tracking-[2px] text-txt-mute uppercase">段位 · Rank</span>
             <span className="font-display font-bold text-[19px] text-sumi text-right">{cur.name}</span>
           </div>
-          <div className="relative h-3 my-[9px] rounded-full bg-[rgba(32,28,22,.09)] overflow-hidden border border-stroke">
+          <div className="relative h-3 my-[9px] rounded-full bg-[rgba(236,227,207,.09)] overflow-hidden border border-stroke">
             <div className="h-full rounded-full transition-[width] duration-[900ms]" style={{ width: `${prog * 100}%`, background: "linear-gradient(90deg,#8c3a2c,#b1402f)" }} />
             <span className="absolute inset-0 flex items-center justify-center font-body text-[9.5px] tracking-wide text-[#f4eee2] font-bold">{next ? `${stats.done - cur.min} / ${span}` : "極 MAX"}</span>
           </div>

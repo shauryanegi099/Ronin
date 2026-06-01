@@ -4,11 +4,11 @@ import { useStore } from "@/lib/store";
 import { dstr, today, prettyDate } from "@/lib/dates";
 
 function lvlColor(c: number): string {
-  if (!c) return "rgba(32,28,22,.06)";
-  if (c === 1) return "rgba(47,74,107,.3)";
-  if (c <= 3) return "rgba(47,74,107,.52)";
-  if (c <= 5) return "rgba(47,74,107,.74)";
-  return "#2f4a6b";
+  if (!c) return "rgba(236,227,207,.06)";
+  if (c === 1) return "rgba(111,147,189,.3)";
+  if (c <= 3) return "rgba(111,147,189,.52)";
+  if (c <= 5) return "rgba(111,147,189,.74)";
+  return "#6f93bd";
 }
 
 export default function Heatmap() {

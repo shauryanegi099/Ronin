@@ -8,33 +8,33 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // washi surfaces
-        paper: "#e9e1d0",
-        "paper-2": "#f3ede0",
-        panel: "rgba(244,238,226,0.62)",
-        "panel-2": "rgba(224,215,196,0.55)",
-        // sumi ink
-        sumi: "#201c16",
-        ink: "#463f34",
-        // seals & water
-        shu: "#b1402f",   // vermilion (hanko seal)
-        ai: "#2f4a6b",    // indigo (water)
-        // legacy names → muted sumi palette
-        cyan: "#2f4a6b",
-        violet: "#6e5a78",
-        emerald: "#5f7a5a",
-        amber: "#9c7a36",
-        rose: "#b1402f",
-        blue: "#5b6b7a",
-        easy: "#5e7d5a",
-        med: "#9c7a36",
-        hard: "#b1402f",
-        txt: "#201c16",
-        "txt-dim": "#5b5446",
-        "txt-mute": "#8c8472",
-        bg: "#e9e1d0",
-        stroke: "rgba(32,28,22,0.14)",
-        "stroke-2": "rgba(32,28,22,0.26)",
+        // 墨 sumi-at-night — warm dark ink surfaces (never pure black)
+        paper: "#1e1914",
+        "paper-2": "#26201a",
+        panel: "rgba(43,37,28,0.62)",
+        "panel-2": "rgba(33,28,21,0.6)",
+        // light parchment ink (text)
+        sumi: "#ece3cf",
+        ink: "#c9bea4",
+        // seals & water — brightened so they glow on the dark
+        shu: "#c2543f",   // vermilion (hanko seal)
+        ai: "#6f93bd",    // indigo (water)
+        // legacy names → brightened ink palette
+        cyan: "#6f93bd",
+        violet: "#a387b3",
+        emerald: "#7fa178",
+        amber: "#c6a452",
+        rose: "#c2543f",
+        blue: "#8aa0b3",
+        easy: "#85a87c",
+        med: "#c6a452",
+        hard: "#c2543f",
+        txt: "#ece3cf",
+        "txt-dim": "#b3a890",
+        "txt-mute": "#948c77",
+        bg: "#19150f",
+        stroke: "rgba(236,227,207,0.12)",
+        "stroke-2": "rgba(236,227,207,0.22)",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
@@ -64,7 +64,7 @@ const config: Config = {
         inkrise: "inkrise .6s ease both",
       },
       boxShadow: {
-        panel: "0 18px 44px -34px rgba(40,34,26,.45), inset 0 1px 0 rgba(255,255,255,.45)",
+        panel: "0 24px 60px -40px rgba(0,0,0,.7), inset 0 1px 0 rgba(236,227,207,.05)",
       },
     },
   },

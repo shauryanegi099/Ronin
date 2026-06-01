@@ -12,8 +12,9 @@ export const MISSION_DATA: MissionData = {
   algoWeekMap: {
     "1A": 1, "1B": 1, "1C": 2, "1D": 2, "2A": 3, "2B": 3, "2C": 4, "3A": 4,
     "3B": 5, "3C": 5, "3F": 6, "3D": 6, "3E": 6, "4A": 7, "4B": 7,
-    "5A": 8, "5B": 8, "5C": 8, "5D": 9, "5E": 9, "5F": 9, "5G": 9, "5H": 9,
-    "6A": 9, "6B": 9, "6C": 10, "6D": 10, "6E": 10
+    "5A": 8, "5B": 8, "5C": 8, "5D": 8,
+    "5E": 9, "5F": 9, "5G": 9, "5H": 9,
+    "6A": 10, "6B": 10, "6C": 10, "6D": 10, "6E": 10
   },
 
   /* ---------------- summer schedule (day-by-day agenda) ---------------- */
@@ -149,52 +150,48 @@ export const MISSION_DATA: MissionData = {
   missions: [
     /* ===================== BACKEND ===================== */
     {
-      id: "backend", name: "Backend", tagline: "Node.js + your capstone API, learned by building", icon: "🖧", accent: "#a78bfa", weekRange: "Wk 1–8",
+      id: "backend", name: "Backend", tagline: "The freeCodeCamp Node + Express course, end to end", icon: "🖧", accent: "#a78bfa", weekRange: "Wk 1–7",
       tracks: [
         {
           id: "be-learn", kind: "learn", name: "Learn",
           sections: [
-            { id: "be-l-found", shortId: "F", name: "Foundations", note: "networking → Node → fs", targetWeek: 1, items: [
-              { id: "be-l-01", title: "Networking & request/response cycle", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 1 },
-              { id: "be-l-02", title: "HTTP methods & status codes", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 1 },
-              { id: "be-l-03", title: "Node.js intro & runtime", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 1 },
-              { id: "be-l-04", title: "Modules (require/exports) & process", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 1 },
-              { id: "be-l-05", title: "fs module — sync", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 1 },
-              { id: "be-l-06", title: "fs module — async (promises)", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 1 }
+            { id: "be-l-node", shortId: "NODE", name: "Node Fundamentals", note: "freeCodeCamp · Node + Express full course", targetWeek: 1, baseUrl: "https://www.youtube.com/watch?v=Oe421EPjeBE", items: [
+              { id: "be-l-01", title: "What is Node · runtime & REPL", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 101, targetWeek: 1 },
+              { id: "be-l-02", title: "Browser vs server · how Node runs JS", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 299, targetWeek: 1 },
+              { id: "be-l-03", title: "CLI, files & globals (process, __dirname)", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 807, targetWeek: 1 }
             ]},
-            { id: "be-l-http", shortId: "HX", name: "HTTP, npm & Express", note: "", targetWeek: 2, items: [
-              { id: "be-l-07", title: "HTTP module", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 2 },
-              { id: "be-l-08", title: "npm deep dive", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 2 },
-              { id: "be-l-09", title: "Express intro", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 2 },
-              { id: "be-l-10", title: "Basic routing (GET/POST)", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 2 }
+            { id: "be-l-mod", shortId: "MOD", name: "Modules & Built-ins", note: "freeCodeCamp · Node + Express full course", targetWeek: 1, baseUrl: "https://www.youtube.com/watch?v=Oe421EPjeBE", items: [
+              { id: "be-l-04", title: "Module system — require / module.exports", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 1774, targetWeek: 1 },
+              { id: "be-l-05", title: "Export patterns & the 'mind grenade'", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 2732, targetWeek: 1 },
+              { id: "be-l-06", title: "Built-in modules — OS & Path", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 3227, targetWeek: 1 },
+              { id: "be-l-07", title: "fs module — sync", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 4206, targetWeek: 1 },
+              { id: "be-l-08", title: "fs module — async (callbacks)", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 4708, targetWeek: 1 }
             ]},
-            { id: "be-l-rest", shortId: "RST", name: "Middleware & REST", note: "", targetWeek: 3, items: [
-              { id: "be-l-11", title: "Middleware (built-in / custom / 3rd-party)", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 3 },
-              { id: "be-l-12", title: "REST API design", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 3 },
-              { id: "be-l-13", title: "API versioning", type: "video", source: "Docs", urls: { primary: "" }, targetWeek: 3 },
-              { id: "be-l-14", title: "Express project structure", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 3 },
-              { id: "be-l-15", title: "Databases, ORM & MySQL intro", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 4 }
+            { id: "be-l-http", shortId: "HTTP", name: "HTTP Module & npm", note: "freeCodeCamp · Node + Express full course", targetWeek: 2, baseUrl: "https://www.youtube.com/watch?v=Oe421EPjeBE", items: [
+              { id: "be-l-09", title: "Sync vs async — why it matters", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 5252, targetWeek: 2 },
+              { id: "be-l-10", title: "http module — your first server", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 5758, targetWeek: 2 },
+              { id: "be-l-11", title: "http module — more features", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 6053, targetWeek: 2 },
+              { id: "be-l-12", title: "npm — packages, commands, first install", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 6357, targetWeek: 2 },
+              { id: "be-l-13", title: "nodemon, global installs & package-lock", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 7744, targetWeek: 2 }
             ]},
-            { id: "be-l-prisma", shortId: "PRI", name: "Prisma & Data", note: "Prisma docs quickstart", targetWeek: 4, items: [
-              { id: "be-l-16", title: "Prisma quickstart & schema", type: "video", source: "Docs", urls: { primary: "https://www.prisma.io/docs/getting-started/quickstart" }, targetWeek: 4 },
-              { id: "be-l-17", title: "Prisma CRUD", type: "video", source: "Docs", urls: { primary: "" }, targetWeek: 4 },
-              { id: "be-l-18", title: "Prisma migrations & seeding", type: "video", source: "Docs", urls: { primary: "" }, targetWeek: 5 },
-              { id: "be-l-19", title: "Prisma relations", type: "video", source: "Docs", urls: { primary: "" }, targetWeek: 5 },
-              { id: "be-l-20", title: "Prisma transactions", type: "video", source: "Docs", urls: { primary: "" }, targetWeek: 5 }
+            { id: "be-l-async", shortId: "ASYNC", name: "Async Node — Event Loop · Promises · Streams", note: "freeCodeCamp · Node + Express full course", targetWeek: 2, baseUrl: "https://www.youtube.com/watch?v=Oe421EPjeBE", items: [
+              { id: "be-l-14", title: "The event loop", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 8858, targetWeek: 2 },
+              { id: "be-l-15", title: "Async patterns — callbacks → promises → async/await", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 10027, targetWeek: 2 },
+              { id: "be-l-16", title: "Event emitter", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 11561, targetWeek: 2 },
+              { id: "be-l-17", title: "Streams", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 12310, targetWeek: 2 }
             ]},
-            { id: "be-l-auth", shortId: "AUT", name: "Auth & Security", note: "", targetWeek: 6, items: [
-              { id: "be-l-21", title: "Auth vs Authz", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 6 },
-              { id: "be-l-22", title: "JWT structure", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 6 },
-              { id: "be-l-23", title: "Basic JWT auth", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 6 },
-              { id: "be-l-24", title: "Refresh tokens", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 7 },
-              { id: "be-l-25", title: "RBAC (role-based access control)", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 7 }
+            { id: "be-l-express", shortId: "EXPR", name: "HTTP Deep-Dive & Express", note: "freeCodeCamp · Node + Express full course", targetWeek: 3, baseUrl: "https://www.youtube.com/watch?v=Oe421EPjeBE", items: [
+              { id: "be-l-18", title: "Request/response cycle & HTTP messages", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 13246, targetWeek: 3 },
+              { id: "be-l-19", title: "Build a server with the http module", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 14605, targetWeek: 3 },
+              { id: "be-l-20", title: "Express — intro & basics", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 17282, targetWeek: 3 },
+              { id: "be-l-21", title: "API vs SSR · JSON basics", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 19093, targetWeek: 3 }
             ]},
-            { id: "be-l-adv", shortId: "ADV", name: "Advanced & Deploy", note: "", targetWeek: 8, items: [
-              { id: "be-l-26", title: "Node event loop deep dive", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 8 },
-              { id: "be-l-27", title: "Error handling & custom error classes", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 8 },
-              { id: "be-l-28", title: "TypeScript in Node + OOP", type: "video", source: "Docs", urls: { primary: "" }, targetWeek: 8 },
-              { id: "be-l-29", title: "Deployment (Vercel/Render) + .env", type: "video", source: "Docs", urls: { primary: "" }, targetWeek: 8 },
-              { id: "be-l-30", title: "Intro to LLD (low-level design)", type: "video", source: "Docs", urls: { primary: "" }, targetWeek: 8 }
+            { id: "be-l-rest", shortId: "REST", name: "Routing, Middleware & REST API", note: "freeCodeCamp · Node + Express full course", targetWeek: 3, baseUrl: "https://www.youtube.com/watch?v=Oe421EPjeBE", items: [
+              { id: "be-l-22", title: "Route params & query strings", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 19960, targetWeek: 3 },
+              { id: "be-l-23", title: "Middleware (built-in / custom / 3rd-party)", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 22246, targetWeek: 3 },
+              { id: "be-l-24", title: "HTTP methods — GET/POST/PUT/DELETE (CRUD)", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 24206, targetWeek: 3 },
+              { id: "be-l-25", title: "Test your API with Postman", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 26482, targetWeek: 3 },
+              { id: "be-l-26", title: "Express Router & controllers (structure)", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 28205, targetWeek: 3 }
             ]}
           ]
         },
@@ -202,19 +199,19 @@ export const MISSION_DATA: MissionData = {
           id: "be-practice", kind: "practice", name: "Practice",
           sections: [
             { id: "be-p-labs", shortId: "LAB", name: "Hands-on Labs", note: "build each as you learn", targetWeek: 2, items: [
-              { id: "be-p-01", title: "User-created modules", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 1 },
-              { id: "be-p-02", title: "fs read/write app", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 1 },
-              { id: "be-p-03", title: "Express GET/POST server", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 2 },
-              { id: "be-p-04", title: "CRUD REST API", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 3 },
-              { id: "be-p-05", title: "Logging + auth + error middleware", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 3 },
-              { id: "be-p-06", title: "Prisma schema + migrations + relations", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 5 },
-              { id: "be-p-07", title: "JWT register/login + protected routes", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 6 },
-              { id: "be-p-08", title: "RBAC routes", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 7 },
-              { id: "be-p-09", title: "Custom error-handling class", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 8 }
+              { id: "be-p-01", title: "User-created modules", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 60, targetWeek: 1 },
+              { id: "be-p-02", title: "fs read/write app", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 75, targetWeek: 1 },
+              { id: "be-p-03", title: "Express GET/POST server", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 90, targetWeek: 2 },
+              { id: "be-p-04", title: "CRUD REST API", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 150, targetWeek: 3 },
+              { id: "be-p-05", title: "Logging + auth + error middleware", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 120, targetWeek: 3 },
+              { id: "be-p-06", title: "Prisma schema + migrations + relations", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 150, targetWeek: 5 },
+              { id: "be-p-07", title: "JWT register/login + protected routes", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 150, targetWeek: 6 },
+              { id: "be-p-08", title: "RBAC routes", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 90, targetWeek: 7 },
+              { id: "be-p-09", title: "Custom error-handling class", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 75, targetWeek: 8 }
             ]},
             { id: "be-p-read", shortId: "BK", name: "Reading Refs", note: "skim alongside", targetWeek: 4, items: [
-              { id: "be-p-10", title: "Node.js Design Patterns", type: "lab", source: "Book", urls: { primary: "" }, targetWeek: 4 },
-              { id: "be-p-11", title: "Express in Action", type: "lab", source: "Book", urls: { primary: "" }, targetWeek: 3 }
+              { id: "be-p-10", title: "Node.js Design Patterns", type: "lab", source: "Book", urls: { primary: "" }, durationMin: 180, targetWeek: 4 },
+              { id: "be-p-11", title: "Express in Action", type: "lab", source: "Book", urls: { primary: "" }, durationMin: 150, targetWeek: 3 }
             ]}
           ]
         }
@@ -228,31 +225,31 @@ export const MISSION_DATA: MissionData = {
         {
           id: "db-learn", kind: "learn", name: "Learn",
           sections: [
-            { id: "db-l-sql", shortId: "SQL", name: "SQL Foundations", note: "freeCodeCamp PostgreSQL · CS50 SQL · Neso", baseUrl: "https://www.youtube.com/watch?v=qw--VYLpxG4", targetWeek: 5, items: [
-              { id: "db-l-01", title: "Data & DBMS intro — types, schema, constraints", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 5 },
-              { id: "db-l-02", title: "SQL intro — DDL/DML, MySQL Workbench", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 5 },
-              { id: "db-l-03", title: "Querying — SELECT/FROM/WHERE/ORDER/LIMIT/DISTINCT", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 5 },
-              { id: "db-l-04", title: "Aggregates, string & date functions", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 5 },
-              { id: "db-l-05", title: "GROUP BY / HAVING, CASE, COALESCE", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 5 }
+            { id: "db-l-sql", shortId: "SQL", name: "SQL Foundations", note: "freeCodeCamp · PostgreSQL full course", baseUrl: "https://www.youtube.com/watch?v=c2M-rlkkT5o", targetWeek: 5, items: [
+              { id: "db-l-01", title: "Data & DBMS intro — types, schema, constraints", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 196, durationMin: 40, targetWeek: 5 },
+              { id: "db-l-02", title: "SQL intro — DDL/DML, MySQL Workbench", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 2497, durationMin: 50, targetWeek: 5 },
+              { id: "db-l-03", title: "Querying — SELECT/FROM/WHERE/ORDER/LIMIT/DISTINCT", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 4348, durationMin: 50, targetWeek: 5 },
+              { id: "db-l-04", title: "Aggregates, string & date functions", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 6940, durationMin: 40, targetWeek: 5 },
+              { id: "db-l-05", title: "GROUP BY / HAVING, CASE, COALESCE", type: "video", source: "freeCodeCamp", urls: { primary: "" }, startSeconds: 6190, durationMin: 30, targetWeek: 5 }
             ]},
             { id: "db-l-model", shortId: "MOD", name: "Modeling & Joins", note: "", targetWeek: 6, items: [
-              { id: "db-l-06", title: "Data modeling — entities, attributes, keys", type: "video", source: "CS50", urls: { primary: "https://www.youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0" }, targetWeek: 6 },
-              { id: "db-l-07", title: "Joins (inner/left/right)", type: "video", source: "CS50", urls: { primary: "https://www.youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0" }, targetWeek: 6 },
-              { id: "db-l-08", title: "Joins (self/cross/full), non-equi", type: "video", source: "CS50", urls: { primary: "https://www.youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0" }, targetWeek: 6 },
-              { id: "db-l-09", title: "Non-correlated subqueries", type: "video", source: "Neso", urls: { primary: "" }, targetWeek: 6 },
-              { id: "db-l-10", title: "Correlated subqueries, EXISTS/NOT EXISTS", type: "video", source: "Neso", urls: { primary: "" }, targetWeek: 6 },
-              { id: "db-l-11", title: "CTEs, views", type: "video", source: "Neso", urls: { primary: "" }, targetWeek: 6 }
+              { id: "db-l-06", title: "Data modeling — entities, attributes, keys", type: "video", source: "CS50", urls: { primary: "https://www.youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0" }, durationMin: 30, targetWeek: 6 },
+              { id: "db-l-07", title: "Joins (inner/left/right)", type: "video", source: "CS50", urls: { primary: "https://www.youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0" }, durationMin: 30, targetWeek: 6 },
+              { id: "db-l-08", title: "Joins (self/cross/full), non-equi", type: "video", source: "CS50", urls: { primary: "https://www.youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0" }, durationMin: 30, targetWeek: 6 },
+              { id: "db-l-09", title: "Non-correlated subqueries", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 40, targetWeek: 6 },
+              { id: "db-l-10", title: "Correlated subqueries, EXISTS/NOT EXISTS", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 40, targetWeek: 6 },
+              { id: "db-l-11", title: "CTEs, views", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 40, targetWeek: 6 }
             ]},
             { id: "db-l-norm", shortId: "NRM", name: "Normalization & Tuning", note: "exam-heavy", targetWeek: 7, items: [
-              { id: "db-l-12", title: "Normalization (anomalies, 1NF–BCNF)", type: "video", source: "Neso", urls: { primary: "" }, targetWeek: 7 },
-              { id: "db-l-13", title: "Transactions & ACID", type: "video", source: "Neso", urls: { primary: "" }, targetWeek: 7 },
-              { id: "db-l-14", title: "Indexing & query optimization", type: "video", source: "Neso", urls: { primary: "" }, targetWeek: 7 }
+              { id: "db-l-12", title: "Normalization (anomalies, 1NF–BCNF)", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 50, targetWeek: 7 },
+              { id: "db-l-13", title: "Transactions & ACID", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 50, targetWeek: 7 },
+              { id: "db-l-14", title: "Indexing & query optimization", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 50, targetWeek: 7 }
             ]},
             { id: "db-l-mongo", shortId: "MNG", name: "MongoDB", note: "", targetWeek: 9, items: [
-              { id: "db-l-15", title: "MongoDB intro — BSON, collections, CRUD", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 9 },
-              { id: "db-l-16", title: "Mongo operators, embed vs reference", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 9 },
-              { id: "db-l-17", title: "Schema best practices", type: "video", source: "Docs", urls: { primary: "" }, targetWeek: 9 },
-              { id: "db-l-18", title: "Aggregation pipelines, $lookup", type: "video", source: "freeCodeCamp", urls: { primary: "" }, targetWeek: 9 }
+              { id: "db-l-15", title: "MongoDB intro — BSON, collections, CRUD", type: "video", source: "freeCodeCamp", urls: { primary: "" }, durationMin: 40, targetWeek: 9 },
+              { id: "db-l-16", title: "Mongo operators, embed vs reference", type: "video", source: "freeCodeCamp", urls: { primary: "" }, durationMin: 40, targetWeek: 9 },
+              { id: "db-l-17", title: "Schema best practices", type: "video", source: "Docs", urls: { primary: "" }, durationMin: 30, targetWeek: 9 },
+              { id: "db-l-18", title: "Aggregation pipelines, $lookup", type: "video", source: "freeCodeCamp", urls: { primary: "" }, durationMin: 40, targetWeek: 9 }
             ]}
           ]
         },
@@ -260,20 +257,21 @@ export const MISSION_DATA: MissionData = {
           id: "db-practice", kind: "practice", name: "Practice",
           sections: [
             { id: "db-p-sql", shortId: "SQL", name: "SQL Drills", note: "continue from LC SQL 175–197", targetWeek: 5, items: [
-              { id: "db-p-01", title: "w3resource SQL exercises — basics", type: "lab", source: "w3resource", urls: { primary: "https://www.w3resource.com/sql-exercises/" }, targetWeek: 5 },
-              { id: "db-p-02", title: "w3resource SQL exercises — joins & subqueries", type: "lab", source: "w3resource", urls: { primary: "https://www.w3resource.com/sql-exercises/" }, targetWeek: 6 },
-              { id: "db-p-03", title: "LeetCode SQL 50 — continue from #197", type: "lab", source: "LeetCode", urls: { primary: "https://leetcode.com/studyplan/top-sql-50/" }, targetWeek: 6 }
+              { id: "db-p-01", title: "w3resource SQL exercises — basics", type: "lab", source: "w3resource", urls: { primary: "https://www.w3resource.com/sql-exercises/" }, durationMin: 120, targetWeek: 5 },
+              { id: "db-p-02", title: "w3resource SQL exercises — joins & subqueries", type: "lab", source: "w3resource", urls: { primary: "https://www.w3resource.com/sql-exercises/" }, durationMin: 120, targetWeek: 6 },
+              { id: "db-p-03", title: "LeetCode SQL 50 — continue from #197", type: "lab", source: "LeetCode", urls: { primary: "https://leetcode.com/studyplan/top-sql-50/" }, durationMin: 300, targetWeek: 6 },
+              { id: "db-p-11", title: "GfG — SQL practice + DBMS GATE notes", type: "lab", source: "GeeksforGeeks", urls: { primary: "https://www.geeksforgeeks.org/sql-tutorial/" }, durationMin: 180, targetWeek: 6 }
             ]},
             { id: "db-p-design", shortId: "DSN", name: "Design & Normalize", note: "", targetWeek: 7, items: [
-              { id: "db-p-04", title: "ER diagram + schema — university system", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 7 },
-              { id: "db-p-05", title: "ER diagram + schema — LazyBull", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 7 },
-              { id: "db-p-06", title: "Normalize a messy dataset to 3NF", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 7 }
+              { id: "db-p-04", title: "ER diagram + schema — university system", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 90, targetWeek: 7 },
+              { id: "db-p-05", title: "ER diagram + schema — LazyBull", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 90, targetWeek: 7 },
+              { id: "db-p-06", title: "Normalize a messy dataset to 3NF", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 90, targetWeek: 7 }
             ]},
             { id: "db-p-mongo", shortId: "MNG", name: "Mongo Practice", note: "", targetWeek: 9, items: [
-              { id: "db-p-07", title: "MongoDB CRUD on a sample dataset", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 9 },
-              { id: "db-p-08", title: "Aggregation pipelines practice", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 9 },
-              { id: "db-p-09", title: "Embedded vs referenced models", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 9 },
-              { id: "db-p-10", title: "Silberschatz — Database System Concepts (ref)", type: "lab", source: "Book", urls: { primary: "" }, targetWeek: 8 }
+              { id: "db-p-07", title: "MongoDB CRUD on a sample dataset", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 90, targetWeek: 9 },
+              { id: "db-p-08", title: "Aggregation pipelines practice", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 90, targetWeek: 9 },
+              { id: "db-p-09", title: "Embedded vs referenced models", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 90, targetWeek: 9 },
+              { id: "db-p-10", title: "Silberschatz — Database System Concepts (ref)", type: "lab", source: "Book", urls: { primary: "" }, durationMin: 120, targetWeek: 8 }
             ]}
           ]
         }
@@ -288,35 +286,35 @@ export const MISSION_DATA: MissionData = {
           id: "ma-learn", kind: "learn", name: "Learn",
           sections: [
             { id: "ma-l-la1", shortId: "LA1", name: "Matrices & Systems", note: "3B1B + MIT 18.06 Strang", targetWeek: 1, items: [
-              { id: "ma-l-01", title: "3B1B — Essence of LA ch.1–4", type: "video", source: "3B1B", urls: { primary: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" }, targetWeek: 1 },
-              { id: "ma-l-02", title: "MIT 18.06 — lectures 1–3", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, targetWeek: 1 },
-              { id: "ma-l-03", title: "MIT 18.06 — lectures 4–7 (elimination, rank/nullity)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, targetWeek: 1 }
+              { id: "ma-l-01", title: "3B1B — Essence of LA ch.1–4", type: "video", source: "3B1B", urls: { primary: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" }, durationMin: 55, targetWeek: 1 },
+              { id: "ma-l-02", title: "MIT 18.06 — lectures 1–3", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, durationMin: 150, targetWeek: 1 },
+              { id: "ma-l-03", title: "MIT 18.06 — lectures 4–7 (elimination, rank/nullity)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, durationMin: 200, targetWeek: 1 }
             ]},
             { id: "ma-l-la2", shortId: "LA2", name: "Vector Spaces", note: "", targetWeek: 2, items: [
-              { id: "ma-l-04", title: "3B1B — ch.3–13 (span, basis, transforms)", type: "video", source: "3B1B", urls: { primary: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" }, targetWeek: 2 },
-              { id: "ma-l-05", title: "MIT 18.06 — lectures 9–11 (subspaces, independence)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, targetWeek: 2 },
-              { id: "ma-l-06", title: "MIT 18.06 — lecture 21 (change of basis)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, targetWeek: 2 }
+              { id: "ma-l-04", title: "3B1B — ch.3–13 (span, basis, transforms)", type: "video", source: "3B1B", urls: { primary: "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" }, durationMin: 130, targetWeek: 2 },
+              { id: "ma-l-05", title: "MIT 18.06 — lectures 9–11 (subspaces, independence)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, durationMin: 150, targetWeek: 2 },
+              { id: "ma-l-06", title: "MIT 18.06 — lecture 21 (change of basis)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, durationMin: 50, targetWeek: 2 }
             ]},
             { id: "ma-l-eig", shortId: "EIG", name: "Eigen & PCA", note: "exam-critical", targetWeek: 3, items: [
-              { id: "ma-l-07", title: "3B1B — ch.14 (eigenvectors)", type: "video", source: "3B1B", urls: { primary: "https://www.youtube.com/watch?v=PFDu9oVAE-g" }, targetWeek: 3 },
-              { id: "ma-l-08", title: "MIT 18.06 — lectures 21–22 (eigen, diagonalization)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, targetWeek: 3 },
-              { id: "ma-l-09", title: "MIT 18.06 — lectures 15–16 (inner product, projections)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, targetWeek: 4 },
-              { id: "ma-l-10", title: "StatQuest — PCA", type: "video", source: "StatQuest", urls: { primary: "https://www.youtube.com/watch?v=FgakZw6K1QQ" }, targetWeek: 4 }
+              { id: "ma-l-07", title: "3B1B — ch.14 (eigenvectors)", type: "video", source: "3B1B", urls: { primary: "https://www.youtube.com/watch?v=PFDu9oVAE-g" }, durationMin: 17, targetWeek: 3 },
+              { id: "ma-l-08", title: "MIT 18.06 — lectures 21–22 (eigen, diagonalization)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, durationMin: 100, targetWeek: 3 },
+              { id: "ma-l-09", title: "MIT 18.06 — lectures 15–16 (inner product, projections)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PLE7DDD91010BC51F8" }, durationMin: 100, targetWeek: 4 },
+              { id: "ma-l-10", title: "StatQuest — PCA", type: "video", source: "StatQuest", urls: { primary: "https://www.youtube.com/watch?v=FgakZw6K1QQ" }, durationMin: 22, targetWeek: 4 }
             ]},
             { id: "ma-l-calc1", shortId: "CA1", name: "Calculus Foundations", note: "", targetWeek: 5, items: [
-              { id: "ma-l-11", title: "3B1B — Essence of Calculus ch.1–5", type: "video", source: "3B1B", urls: { primary: "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" }, targetWeek: 4 },
-              { id: "ma-l-12", title: "MIT 18.02 — derivatives, extrema, concavity", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, targetWeek: 5 },
-              { id: "ma-l-13", title: "MIT 18.02 — partials, total differential, chain rule", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, targetWeek: 5 }
+              { id: "ma-l-11", title: "3B1B — Essence of Calculus ch.1–5", type: "video", source: "3B1B", urls: { primary: "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr" }, durationMin: 85, targetWeek: 4 },
+              { id: "ma-l-12", title: "MIT 18.02 — derivatives, extrema, concavity", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, durationMin: 150, targetWeek: 5 },
+              { id: "ma-l-13", title: "MIT 18.02 — partials, total differential, chain rule", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, durationMin: 150, targetWeek: 5 }
             ]},
             { id: "ma-l-multi", shortId: "MUL", name: "Multivariable & Optimization", note: "", targetWeek: 6, items: [
-              { id: "ma-l-14", title: "MIT 18.02 — parametric, contours, vector fields", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, targetWeek: 6 },
-              { id: "ma-l-15", title: "MIT 18.02 — directional derivatives, Hessian", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, targetWeek: 6 },
-              { id: "ma-l-16", title: "MIT 18.02 — multivariable extrema (2nd-deriv test)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, targetWeek: 6 }
+              { id: "ma-l-14", title: "MIT 18.02 — parametric, contours, vector fields", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, durationMin: 150, targetWeek: 6 },
+              { id: "ma-l-15", title: "MIT 18.02 — directional derivatives, Hessian", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, durationMin: 100, targetWeek: 6 },
+              { id: "ma-l-16", title: "MIT 18.02 — multivariable extrema (2nd-deriv test)", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, durationMin: 100, targetWeek: 6 }
             ]},
             { id: "ma-l-grad", shortId: "GRD", name: "Gradients & Lagrange", note: "the ML hinge", targetWeek: 7, items: [
-              { id: "ma-l-17", title: "Gradients & gradient descent (3B1B + 18.02)", type: "video", source: "3B1B", urls: { primary: "" }, targetWeek: 7 },
-              { id: "ma-l-18", title: "ML-optimization connections", type: "video", source: "MIT", urls: { primary: "" }, targetWeek: 7 },
-              { id: "ma-l-19", title: "MIT 18.02 — Lagrange multipliers", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, targetWeek: 8 }
+              { id: "ma-l-17", title: "Gradients & gradient descent (3B1B + 18.02)", type: "video", source: "3B1B", urls: { primary: "" }, durationMin: 40, targetWeek: 7 },
+              { id: "ma-l-18", title: "ML-optimization connections", type: "video", source: "MIT", urls: { primary: "" }, durationMin: 40, targetWeek: 7 },
+              { id: "ma-l-19", title: "MIT 18.02 — Lagrange multipliers", type: "video", source: "MIT", urls: { primary: "https://www.youtube.com/playlist?list=PL4C4C8A7D06566F38" }, durationMin: 50, targetWeek: 8 }
             ]}
           ]
         },
@@ -324,18 +322,78 @@ export const MISSION_DATA: MissionData = {
           id: "ma-practice", kind: "practice", name: "Practice",
           sections: [
             { id: "ma-p-la", shortId: "LA", name: "Linear Algebra Sets", note: "Strang + MIT OCW 18.06 PSets", targetWeek: 2, items: [
-              { id: "ma-p-01", title: "Strang — Intro to LA, ch.1–3 problems", type: "lab", source: "Book", urls: { primary: "" }, targetWeek: 1 },
-              { id: "ma-p-02", title: "Strang — eigen/diagonalization problems", type: "lab", source: "Book", urls: { primary: "" }, targetWeek: 3 },
-              { id: "ma-p-03", title: "MIT OCW 18.06 — PSets (selected)", type: "lab", source: "MIT", urls: { primary: "" }, targetWeek: 2 }
+              { id: "ma-p-01", title: "Strang — Intro to LA, ch.1–3 problems", type: "lab", source: "Book", urls: { primary: "" }, durationMin: 240, targetWeek: 1 },
+              { id: "ma-p-02", title: "Strang — eigen/diagonalization problems", type: "lab", source: "Book", urls: { primary: "" }, durationMin: 180, targetWeek: 3 },
+              { id: "ma-p-03", title: "MIT OCW 18.06 — PSets (selected)", type: "lab", source: "MIT", urls: { primary: "" }, durationMin: 180, targetWeek: 2 }
             ]},
             { id: "ma-p-calc", shortId: "CA", name: "Calculus Sets", note: "Thomas/Stewart + 18.02 PSets", targetWeek: 5, items: [
-              { id: "ma-p-04", title: "Thomas/Stewart — single-variable exercises", type: "lab", source: "Book", urls: { primary: "" }, targetWeek: 5 },
-              { id: "ma-p-05", title: "MIT OCW 18.02 — multivariable PSets", type: "lab", source: "MIT", urls: { primary: "" }, targetWeek: 6 },
-              { id: "ma-p-06", title: "Optimization / Lagrange problem set", type: "lab", source: "Book", urls: { primary: "" }, targetWeek: 8 }
+              { id: "ma-p-04", title: "Thomas/Stewart — single-variable exercises", type: "lab", source: "Book", urls: { primary: "" }, durationMin: 240, targetWeek: 5 },
+              { id: "ma-p-05", title: "MIT OCW 18.02 — multivariable PSets", type: "lab", source: "MIT", urls: { primary: "" }, durationMin: 180, targetWeek: 6 },
+              { id: "ma-p-06", title: "Optimization / Lagrange problem set", type: "lab", source: "Book", urls: { primary: "" }, durationMin: 120, targetWeek: 8 }
             ]},
             { id: "ma-p-code", shortId: "PY", name: "Applied Python", note: "", targetWeek: 4, items: [
-              { id: "ma-p-07", title: "Implement PCA on a dataset", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 4 },
-              { id: "ma-p-08", title: "Implement gradient descent for linear regression", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 7 }
+              { id: "ma-p-07", title: "Implement PCA on a dataset", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 120, targetWeek: 4 },
+              { id: "ma-p-08", title: "Implement gradient descent for linear regression", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 120, targetWeek: 7 }
+            ]}
+          ]
+        }
+      ]
+    },
+
+    /* ===================== CORE CS (the unstoppable layer) ===================== */
+    {
+      id: "corecs", name: "Core CS", tagline: "System design, OS, networks & LLD — the interview + engineering bedrock", icon: "礎", accent: "#56b6c2", weekRange: "Wk 5–10",
+      tracks: [
+        {
+          id: "cs-learn", kind: "learn", name: "Learn",
+          sections: [
+            { id: "cs-l-sysd", shortId: "SYS", name: "System Design", note: "ByteByteGo · Gaurav Sen · System Design Primer", targetWeek: 6, items: [
+              { id: "cs-l-01", title: "Scalability — latency, throughput, availability", type: "video", source: "ByteByteGo", urls: { primary: "" }, durationMin: 40, targetWeek: 6 },
+              { id: "cs-l-02", title: "Caching, CDNs & load balancing", type: "video", source: "ByteByteGo", urls: { primary: "" }, durationMin: 40, targetWeek: 6 },
+              { id: "cs-l-03", title: "SQL vs NoSQL, sharding, replication, CAP", type: "video", source: "Gaurav Sen", urls: { primary: "" }, durationMin: 45, targetWeek: 7 },
+              { id: "cs-l-04", title: "Message queues, pub/sub & rate limiting", type: "video", source: "ByteByteGo", urls: { primary: "" }, durationMin: 40, targetWeek: 7 },
+              { id: "cs-l-05", title: "The System Design Primer — read + flashcards", type: "lab", source: "GitHub", urls: { primary: "https://github.com/donnemartin/system-design-primer" }, durationMin: 480, targetWeek: 6 }
+            ]},
+            { id: "cs-l-os", shortId: "OS", name: "Operating Systems", note: "Neso Academy · OSTEP (free book)", targetWeek: 5, items: [
+              { id: "cs-l-06", title: "Processes, threads & context switching", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 45, targetWeek: 5 },
+              { id: "cs-l-07", title: "CPU scheduling algorithms", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 45, targetWeek: 5 },
+              { id: "cs-l-08", title: "Memory — virtual memory, paging, segmentation", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 50, targetWeek: 6 },
+              { id: "cs-l-09", title: "Concurrency — mutex, semaphore, deadlock", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 50, targetWeek: 6 },
+              { id: "cs-l-10", title: "File systems & I/O", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 40, targetWeek: 7 }
+            ]},
+            { id: "cs-l-net", shortId: "NET", name: "Computer Networks", note: "Neso · Stanford CS144", targetWeek: 5, items: [
+              { id: "cs-l-11", title: "OSI & TCP/IP models", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 45, targetWeek: 5 },
+              { id: "cs-l-12", title: "TCP vs UDP, sockets & the 3-way handshake", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 45, targetWeek: 6 },
+              { id: "cs-l-13", title: "HTTP/HTTPS, DNS & TLS", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 45, targetWeek: 6 },
+              { id: "cs-l-14", title: "Routing, NAT & CDNs", type: "video", source: "Neso", urls: { primary: "" }, durationMin: 40, targetWeek: 7 }
+            ]},
+            { id: "cs-l-lld", shortId: "LLD", name: "OOP & Low-Level Design", note: "refactoring.guru · SOLID + patterns", targetWeek: 7, items: [
+              { id: "cs-l-15", title: "SOLID principles", type: "video", source: "refactoring.guru", urls: { primary: "https://refactoring.guru/design-patterns" }, durationMin: 40, targetWeek: 7 },
+              { id: "cs-l-16", title: "Design patterns — creational / structural / behavioral", type: "video", source: "refactoring.guru", urls: { primary: "https://refactoring.guru/design-patterns/catalog" }, durationMin: 90, targetWeek: 8 },
+              { id: "cs-l-17", title: "UML & class modeling", type: "video", source: "Docs", urls: { primary: "" }, durationMin: 30, targetWeek: 8 }
+            ]}
+          ]
+        },
+        {
+          id: "cs-practice", kind: "practice", name: "Practice",
+          sections: [
+            { id: "cs-p-sysd", shortId: "SD", name: "System Design Cases", note: "design end-to-end on paper", targetWeek: 8, items: [
+              { id: "cs-p-01", title: "Design a URL shortener (TinyURL)", type: "lab", source: "Design", urls: { primary: "" }, durationMin: 90, targetWeek: 8 },
+              { id: "cs-p-02", title: "Design a rate limiter", type: "lab", source: "Design", urls: { primary: "" }, durationMin: 90, targetWeek: 8 },
+              { id: "cs-p-03", title: "Design a news feed (Twitter/IG)", type: "lab", source: "Design", urls: { primary: "" }, durationMin: 120, targetWeek: 9 },
+              { id: "cs-p-04", title: "Design a chat system (WhatsApp)", type: "lab", source: "Design", urls: { primary: "" }, durationMin: 90, targetWeek: 9 }
+            ]},
+            { id: "cs-p-lld", shortId: "LLD", name: "LLD & Systems Drills", note: "OOP design + a real concurrency build", targetWeek: 8, items: [
+              { id: "cs-p-05", title: "LLD — Parking lot", type: "lab", source: "Design", urls: { primary: "" }, durationMin: 90, targetWeek: 8 },
+              { id: "cs-p-06", title: "LLD — Elevator system", type: "lab", source: "Design", urls: { primary: "" }, durationMin: 90, targetWeek: 9 },
+              { id: "cs-p-07", title: "Build a thread pool", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 150, targetWeek: 7 }
+            ]},
+            { id: "cs-p-gfg", shortId: "GFG", name: "GeeksforGeeks — Theory & Interview Prep", note: "exam + interview drilling — OS / DBMS / CN / OOPS", targetWeek: 9, items: [
+              { id: "cs-p-08", title: "GfG — Operating Systems notes + MCQs", type: "lab", source: "GeeksforGeeks", urls: { primary: "https://www.geeksforgeeks.org/operating-systems/" }, durationMin: 300, targetWeek: 9 },
+              { id: "cs-p-09", title: "GfG — DBMS notes + MCQs", type: "lab", source: "GeeksforGeeks", urls: { primary: "https://www.geeksforgeeks.org/dbms/" }, durationMin: 300, targetWeek: 9 },
+              { id: "cs-p-10", title: "GfG — Computer Networks notes + MCQs", type: "lab", source: "GeeksforGeeks", urls: { primary: "https://www.geeksforgeeks.org/computer-network-tutorials/" }, durationMin: 240, targetWeek: 9 },
+              { id: "cs-p-11", title: "GfG — OOP & System Design interview Qs", type: "lab", source: "GeeksforGeeks", urls: { primary: "https://www.geeksforgeeks.org/system-design-tutorial/" }, durationMin: 240, targetWeek: 10 },
+              { id: "cs-p-12", title: "GfG — SDE Sheet (DSA interview set)", type: "lab", source: "GeeksforGeeks", urls: { primary: "https://www.geeksforgeeks.org/sde-sheet-a-complete-guide-for-sde-preparation/" }, durationMin: 480, targetWeek: 10 }
             ]}
           ]
         }
@@ -350,19 +408,19 @@ export const MISSION_DATA: MissionData = {
           id: "lb-build", kind: "build", name: "Build",
           sections: [
             { id: "lb-b-core", shortId: "BLD", name: "Milestones", note: "ship it incrementally", targetWeek: 8, items: [
-              { id: "lb-b-01", title: "Pricing engine — Black-Scholes + Greeks", type: "milestone", source: "Build", urls: { primary: "" }, targetWeek: 8,
+              { id: "lb-b-01", title: "Pricing engine — Black-Scholes + Greeks", type: "milestone", source: "Build", urls: { primary: "" }, durationMin: 300, targetWeek: 8,
                 subtasks: [ { id: "lb-b-01a", title: "Black-Scholes formula" }, { id: "lb-b-01b", title: "Delta" }, { id: "lb-b-01c", title: "Gamma" }, { id: "lb-b-01d", title: "Theta" }, { id: "lb-b-01e", title: "Vega" }, { id: "lb-b-01f", title: "Rho" } ] },
-              { id: "lb-b-02", title: "Fast pricing infra — vectorized NumPy + caching", type: "milestone", source: "Build", urls: { primary: "" }, targetWeek: 8,
+              { id: "lb-b-02", title: "Fast pricing infra — vectorized NumPy + caching", type: "milestone", source: "Build", urls: { primary: "" }, durationMin: 180, targetWeek: 8,
                 subtasks: [ { id: "lb-b-02a", title: "Vectorize with NumPy" }, { id: "lb-b-02b", title: "Add caching layer" } ] },
-              { id: "lb-b-03", title: "Heatmap-based spread builder (frontend)", type: "milestone", source: "Build", urls: { primary: "" }, targetWeek: 9,
+              { id: "lb-b-03", title: "Heatmap-based spread builder (frontend)", type: "milestone", source: "Build", urls: { primary: "" }, durationMin: 240, targetWeek: 9,
                 subtasks: [ { id: "lb-b-03a", title: "Grid/heatmap UI" }, { id: "lb-b-03b", title: "Spread construction" } ] },
-              { id: "lb-b-04", title: "Simulated $100k paper-trading environment", type: "milestone", source: "Build", urls: { primary: "" }, targetWeek: 9,
+              { id: "lb-b-04", title: "Simulated $100k paper-trading environment", type: "milestone", source: "Build", urls: { primary: "" }, durationMin: 240, targetWeek: 9,
                 subtasks: [ { id: "lb-b-04a", title: "Portfolio & cash model" }, { id: "lb-b-04b", title: "Trade execution sim" } ] },
-              { id: "lb-b-05", title: "Backend API + DB schema", type: "milestone", source: "Build", urls: { primary: "" }, targetWeek: 6,
+              { id: "lb-b-05", title: "Backend API + DB schema", type: "milestone", source: "Build", urls: { primary: "" }, durationMin: 360, targetWeek: 6,
                 subtasks: [ { id: "lb-b-05a", title: "Scaffold Express + TS" }, { id: "lb-b-05b", title: "Prisma schema (users, portfolios, positions, trades)" }, { id: "lb-b-05c", title: "Auth (JWT + refresh + RBAC)" }, { id: "lb-b-05d", title: "Options-pricing endpoints" }, { id: "lb-b-05e", title: "Simulated-$100k trade endpoints" } ] },
-              { id: "lb-b-06", title: "AI-assisted explanations (LLM API)", type: "milestone", source: "Build", urls: { primary: "" }, targetWeek: 9,
+              { id: "lb-b-06", title: "AI-assisted explanations (LLM API)", type: "milestone", source: "Build", urls: { primary: "" }, durationMin: 180, targetWeek: 9,
                 subtasks: [ { id: "lb-b-06a", title: "LLM API integration" }, { id: "lb-b-06b", title: "Explanation/RAG feature" } ] },
-              { id: "lb-b-07", title: "Deploy", type: "milestone", source: "Build", urls: { primary: "" }, targetWeek: 10,
+              { id: "lb-b-07", title: "Deploy", type: "milestone", source: "Build", urls: { primary: "" }, durationMin: 120, targetWeek: 10,
                 subtasks: [ { id: "lb-b-07a", title: "Deploy backend (Vercel/Render)" }, { id: "lb-b-07b", title: ".env + config" }, { id: "lb-b-07c", title: "End-to-end test" } ] }
             ]}
           ]
@@ -371,10 +429,10 @@ export const MISSION_DATA: MissionData = {
           id: "lb-learn", kind: "learn", name: "Learn-on-demand",
           sections: [
             { id: "lb-l-od", shortId: "OD", name: "On-Demand", note: "learn just before you need it", targetWeek: 8, items: [
-              { id: "lb-l-01", title: "Options basics (calls/puts/spreads)", type: "video", source: "on-demand", urls: { primary: "" }, targetWeek: 8 },
-              { id: "lb-l-02", title: "Greeks intuition", type: "video", source: "on-demand", urls: { primary: "" }, targetWeek: 8 },
-              { id: "lb-l-03", title: "Black-Scholes derivation (ties to Math-III + probability)", type: "video", source: "on-demand", urls: { primary: "" }, targetWeek: 8 },
-              { id: "lb-l-04", title: "LLM API integration for the explanation feature", type: "video", source: "on-demand", urls: { primary: "" }, targetWeek: 9 }
+              { id: "lb-l-01", title: "Options basics (calls/puts/spreads)", type: "video", source: "on-demand", urls: { primary: "" }, durationMin: 40, targetWeek: 8 },
+              { id: "lb-l-02", title: "Greeks intuition", type: "video", source: "on-demand", urls: { primary: "" }, durationMin: 40, targetWeek: 8 },
+              { id: "lb-l-03", title: "Black-Scholes derivation (ties to Math-III + probability)", type: "video", source: "on-demand", urls: { primary: "" }, durationMin: 60, targetWeek: 8 },
+              { id: "lb-l-04", title: "LLM API integration for the explanation feature", type: "video", source: "on-demand", urls: { primary: "" }, durationMin: 60, targetWeek: 9 }
             ]}
           ]
         }
@@ -389,14 +447,14 @@ export const MISSION_DATA: MissionData = {
           id: "by-learn", kind: "learn", name: "Learn",
           sections: [
             { id: "by-l-karpathy", shortId: "K2H", name: "Karpathy — Zero to Hero", note: "the video series", baseUrl: "https://www.youtube.com/playlist?list=PLXYLzZ3XzIbi4lL43O6fIU_ojuZwBO6vi", targetWeek: 9, items: [
-              { id: "by-l-01", title: "micrograd — building backprop", type: "video", source: "Karpathy", urls: { primary: "" }, targetWeek: 9 },
-              { id: "by-l-02", title: "makemore — bigram & MLP", type: "video", source: "Karpathy", urls: { primary: "https://www.youtube.com/watch?v=PaCmpygFfXo" }, targetWeek: 9 },
-              { id: "by-l-03", title: "makemore — batchnorm / wavenet", type: "video", source: "Karpathy", urls: { primary: "" }, targetWeek: 10 },
-              { id: "by-l-04", title: "Let's build GPT", type: "video", source: "Karpathy", urls: { primary: "" }, targetWeek: 10 }
+              { id: "by-l-01", title: "micrograd — building backprop", type: "video", source: "Karpathy", urls: { primary: "" }, durationMin: 150, targetWeek: 9 },
+              { id: "by-l-02", title: "makemore — bigram & MLP", type: "video", source: "Karpathy", urls: { primary: "https://www.youtube.com/watch?v=PaCmpygFfXo" }, durationMin: 100, targetWeek: 9 },
+              { id: "by-l-03", title: "makemore — batchnorm / wavenet", type: "video", source: "Karpathy", urls: { primary: "" }, durationMin: 120, targetWeek: 10 },
+              { id: "by-l-04", title: "Let's build GPT", type: "video", source: "Karpathy", urls: { primary: "" }, durationMin: 120, targetWeek: 10 }
             ]},
             { id: "by-l-cs109", shortId: "109", name: "Stanford CS109 — Prob for CS", note: "supports pricing + ML", baseUrl: "https://www.youtube.com/playlist?list=PLoROMvodv4rOpr_A7B9SriE_iZmkanvUg", targetWeek: 9, items: [
-              { id: "by-l-05", title: "CS109 — lectures (probability foundations)", type: "video", source: "Stanford", urls: { primary: "" }, targetWeek: 9 },
-              { id: "by-l-06", title: "CS109 — lectures (distributions, inference)", type: "video", source: "Stanford", urls: { primary: "" }, targetWeek: 10 }
+              { id: "by-l-05", title: "CS109 — lectures (probability foundations)", type: "video", source: "Stanford", urls: { primary: "" }, durationMin: 300, targetWeek: 9 },
+              { id: "by-l-06", title: "CS109 — lectures (distributions, inference)", type: "video", source: "Stanford", urls: { primary: "" }, durationMin: 300, targetWeek: 10 }
             ]}
           ]
         },
@@ -404,10 +462,10 @@ export const MISSION_DATA: MissionData = {
           id: "by-practice", kind: "practice", name: "Practice",
           sections: [
             { id: "by-p-impl", shortId: "IMP", name: "Re-implement", note: "", targetWeek: 9, items: [
-              { id: "by-p-01", title: "Re-implement micrograd", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 9 },
-              { id: "by-p-02", title: "Re-implement makemore", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 9 },
-              { id: "by-p-03", title: "Build a small GPT", type: "lab", source: "Build", urls: { primary: "" }, targetWeek: 10 },
-              { id: "by-p-04", title: "CS109 problem sets", type: "lab", source: "Stanford", urls: { primary: "" }, targetWeek: 10 }
+              { id: "by-p-01", title: "Re-implement micrograd", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 240, targetWeek: 9 },
+              { id: "by-p-02", title: "Re-implement makemore", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 300, targetWeek: 9 },
+              { id: "by-p-03", title: "Build a small GPT", type: "lab", source: "Build", urls: { primary: "" }, durationMin: 360, targetWeek: 10 },
+              { id: "by-p-04", title: "CS109 problem sets", type: "lab", source: "Stanford", urls: { primary: "" }, durationMin: 240, targetWeek: 10 }
             ]},
             { id: "by-p-backlog", shortId: "BLG", name: "Backlog (optional)", note: "add your own — OS / other courses", targetWeek: null, items: [] }
           ]

@@ -2,7 +2,7 @@ import React from "react";
 
 export function Card({ className = "", children, style }: { className?: string; children: React.ReactNode; style?: React.CSSProperties }) {
   return (
-    <div className={`rounded-[18px] border border-stroke bg-[rgba(244,238,226,.62)] backdrop-blur-md p-[18px] shadow-panel relative overflow-hidden ${className}`} style={style}>
+    <div className={`rounded-[18px] border border-stroke bg-[rgba(43,37,28,.62)] backdrop-blur-md p-[18px] shadow-panel relative overflow-hidden ${className}`} style={style}>
       {children}
     </div>
   );

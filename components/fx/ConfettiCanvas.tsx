@@ -23,7 +23,7 @@ export default function ConfettiCanvas() {
         if (p.life <= 0 || p.y > c.height + 40) { parts.splice(i, 1); continue; }
         ctx.save(); ctx.globalAlpha = Math.max(p.life, 0); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
         if (p.kind === 2) { ctx.fillStyle = "#cb8a7e"; ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.5, 0, 0, 7); ctx.fill(); }
-        else { ctx.fillStyle = p.kind === 1 ? "#b1402f" : "#26221b"; ctx.beginPath(); ctx.arc(0, 0, p.size * 0.55, 0, 7); ctx.fill(); }
+        else { ctx.fillStyle = p.kind === 1 ? "#d0654c" : "#d8cdb4"; ctx.beginPath(); ctx.arc(0, 0, p.size * 0.55, 0, 7); ctx.fill(); }
         ctx.restore();
       }
       if (parts.length) raf = requestAnimationFrame(tick); else { raf = 0; ctx.clearRect(0, 0, c.width, c.height); }

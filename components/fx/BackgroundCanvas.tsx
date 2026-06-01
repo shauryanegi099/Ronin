@@ -21,7 +21,7 @@ export default function BackgroundCanvas() {
       petals = Array.from({ length: np }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, s: 4 + Math.random() * 4, a: 0.25 + Math.random() * 0.35, vy: 0.25 + Math.random() * 0.5, vx: -0.3 + Math.random() * 0.2, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.05 }));
     };
     const bird = (x: number, y: number, s: number, a: number) => {
-      ctx.strokeStyle = `rgba(32,28,22,${a})`;
+      ctx.strokeStyle = `rgba(236,227,207,${a})`;
       ctx.lineWidth = Math.max(1, s * 0.1);
       ctx.lineCap = "round";
       ctx.beginPath();

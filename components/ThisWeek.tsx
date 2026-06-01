@@ -17,7 +17,7 @@ export default function ThisWeek() {
     setTimeout(() => document.getElementById("item-" + it.id)?.scrollIntoView({ behavior: "smooth", block: "center" }), 140);
   };
   return (
-    <section className="mt-3.5 border border-stroke-2 rounded-[18px] bg-[rgba(244,238,226,.62)] p-5 shadow-panel">
+    <section className="mt-3.5 border border-stroke-2 rounded-[18px] bg-[rgba(43,37,28,.62)] p-5 shadow-panel">
       <div className="flex items-center gap-3 flex-wrap pb-3 border-b border-stroke">
         <span className="font-display font-black text-sm text-cyan">WEEK {wk}</span>
         <span className="font-head font-bold text-[17px]">{wm?.title}</span>
@@ -32,8 +32,8 @@ export default function ThisWeek() {
             {byMission[m.id].map((it) => {
               const st = ip(it.id); const done = st.status === "done"; const doing = st.status === "doing";
               return (
-                <button key={it.id} onClick={() => jump(it)} className={`flex items-center gap-2 px-2.5 py-2 rounded-[10px] border border-stroke bg-[rgba(32,28,22,.035)] text-[12.5px] text-left hover:-translate-y-px hover:border-stroke-2 transition ${done ? "line-through text-txt-mute" : ""}`}>
-                  <span className="w-[13px] h-[13px] rounded border-2 flex-none" style={{ borderColor: done ? "#b1402f" : doing ? "#9c7a36" : "rgba(32,28,22,.3)", background: done ? "#b1402f" : doing ? "#9c7a36" : "transparent" }} />
+                <button key={it.id} onClick={() => jump(it)} className={`flex items-center gap-2 px-2.5 py-2 rounded-[10px] border border-stroke bg-[rgba(236,227,207,.035)] text-[12.5px] text-left hover:-translate-y-px hover:border-stroke-2 transition ${done ? "line-through text-txt-mute" : ""}`}>
+                  <span className="w-[13px] h-[13px] rounded border-2 flex-none" style={{ borderColor: done ? "#b1402f" : doing ? "#c6a452" : "rgba(236,227,207,.3)", background: done ? "#b1402f" : doing ? "#c6a452" : "transparent" }} />
                   {it.num != null && <span className="font-mono text-[10.5px] text-txt-mute">{it.num}</span>}
                   <span className="flex-1">{it.title}</span>
                 </button>
